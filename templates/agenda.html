@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Horario de Citas{% endblock %}
+{% block content %}
+<h1 class="mb-4">Horario de Citas</h1>
+
+{# 🔹 Bloque para mostrar mensajes flash #}
+{% with mensajes = get_flashed_messages() %}
+  {% if mensajes %}
+    {% for mensaje in mensajes %}
+      <div class="alert alert-success alert-dismissible fade show" role="alert">
+        {{ mensaje }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<a href="{{ url_for('agendar') }}" class="btn btn-success mb-3">➕ Programar nueva cita</a>
+
+<div class="row">
+    {% for cita in citas %}
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ cita['mascota'] }}</h5>
+                <p class="card-text">
+                    Propietario: {{ cita['propietario'] }} <br>
+                    Especie: {{ cita['especie'] }} <br>
+                    Fecha: {{ cita['fecha'] }}
+                </p>
+                <a href="{{ url_for('modificar', id=cita['id']) }}" class="btn btn-primary">✏️ Modificar</a>
+                <a href="{{ url_for('cancelar', id=cita['id']) }}" class="btn btn-danger">🗑️ Cancelar</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p>No hay citas registradas.</p>
+    {% endfor %}
+</div>
+{% endblock %}

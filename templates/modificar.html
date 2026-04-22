@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Modificar cita{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        🐾 Modificar cita
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Mascota</label>
+                <input type="text" class="form-control" name="mascota" value="{{ cita['mascota'] }}">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Propietario</label>
+                <input type="text" class="form-control" name="propietario" value="{{ cita['propietario'] }}">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Especie</label>
+                <input type="text" class="form-control" name="especie" value="{{ cita['especie'] }}">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Fecha</label>
+                <input type="date" class="form-control" name="fecha" value="{{ cita['fecha'] }}">
+            </div>
+            <button type="submit" class="btn btn-success">💾 Guardar cambios</button>
+            <a href="{{ url_for('agenda') }}" class="btn btn-secondary">↩️ Volver a la agenda</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

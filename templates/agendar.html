@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Agendar nueva cita{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-header bg-success text-white">
+        🐾 Agendar nueva cita
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Mascota</label>
+                <input type="text" class="form-control" name="mascota" placeholder="Nombre de la mascota">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Propietario</label>
+                <input type="text" class="form-control" name="propietario" placeholder="Nombre del propietario">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Especie</label>
+                <input type="text" class="form-control" name="especie" placeholder="Perro, gato, etc.">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Fecha</label>
+                <input type="date" class="form-control" name="fecha">
+            </div>
+            <button type="submit" class="btn btn-success">💾 Guardar</button>
+            <a href="{{ url_for('agenda') }}" class="btn btn-secondary">↩️ Volver a la agenda</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
